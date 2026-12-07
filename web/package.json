@@ -1,0 +1,13 @@
+{
+  "name": "spotify-widget-web",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "esbuild src/main.ts --bundle --format=iife --target=safari17 --minify --outfile=dist/app.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "^5.6.0"
+  }
+}

@@ -1,0 +1,273 @@
+:root {
+  --bg: rgb(6, 7, 12);
+  /* Set from the album cover by main.ts. */
+  --bg-rgb: 6, 7, 12;
+  --ink: rgb(150, 160, 200);
+  --bright: #e8ecff;
+  --dim: rgba(150, 160, 200, 0.55);
+  --green: #1ed760;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+}
+
+#widget {
+  position: relative;
+  width: 360px;
+  height: 400px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--bg);
+  font-family: var(--mono);
+  color: var(--ink);
+}
+
+/* Hairline edge so the widget reads against dark wallpapers. */
+#widget::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  pointer-events: none;
+}
+
+#animals,
+#animals-front {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  font-family: var(--mono);
+  /* Clicks are handled by widget.tap (a pulse only); keep the engine's own
+     click-to-startle from ever firing. */
+  pointer-events: none;
+}
+
+#art {
+  position: absolute;
+}
+
+#panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 20px 16px 14px;
+  font-size: 11px;
+  line-height: 17px;
+  /* Fade the animals out under the text so it stays readable. */
+  /* Light enough that the animals' shapes stay visible behind the controls. */
+  background: linear-gradient(to bottom, rgba(var(--bg-rgb), 0) 0, rgba(var(--bg-rgb), 0.55) 24px, rgba(var(--bg-rgb), 0.68) 100%);
+}
+
+.row {
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 0 6px var(--bg), 0 0 3px var(--bg), 0 0 1px var(--bg);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+#title {
+  color: var(--bright);
+  font-weight: 600;
+  text-align: center;
+}
+
+#artist {
+  color: var(--dim);
+  text-align: center;
+}
+
+#artist.error {
+  color: #ffb454;
+  white-space: normal;
+  line-height: 14px;
+}
+
+#progress {
+  margin-top: 5px;
+  color: var(--dim);
+}
+
+#prog-bar {
+  cursor: ew-resize;
+}
+
+#prog-bar:hover,
+#prog-bar.scrubbing {
+  color: var(--bright);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: visible;
+  margin-top: 7px;
+  padding: 0 4px;
+}
+
+.controls.centered {
+  justify-content: center;
+}
+
+.btn {
+  color: var(--ink);
+  cursor: pointer;
+  padding: 1px 2px;
+  border-radius: 2px;
+}
+
+.btn:hover {
+  color: var(--bright);
+}
+
+
+.btn.on {
+  color: var(--green);
+  text-shadow: 0 0 8px rgba(30, 215, 96, 0.55);
+}
+
+.btn.pressed {
+  background: var(--ink);
+  color: var(--bg);
+  text-shadow: none;
+}
+
+/* Shuffle and repeat: icons in the style of Spotify's own player. Grey when off,
+   green with a dot underneath when on. */
+.btn.icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 22px;
+  padding: 0;
+  color: rgba(179, 179, 179, 0.85);
+  text-shadow: none;
+}
+
+.btn.icon svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Previous/next: solid glyphs, same grey-to-white as shuffle and repeat. */
+.btn.icon svg.solid {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+
+.btn.icon:hover {
+  color: #fff;
+}
+
+.btn.icon.on {
+  color: var(--green);
+  text-shadow: none;
+}
+
+.btn.icon.on:hover {
+  color: #3be477;
+}
+
+.btn.icon.on::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+.btn.icon.pressed {
+  background: none;
+  color: currentColor;
+  transform: scale(0.9);
+}
+
+/* Play/pause: Spotify's white disc with a dark glyph; grows slightly on hover. */
+.btn.pp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #000;
+  text-shadow: none;
+  transition: transform 80ms ease-out;
+}
+
+.btn.pp svg {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.btn.pp .i-play {
+  margin-left: 2px;
+}
+
+.btn.pp .i-pause,
+.btn.pp.playing .i-play {
+  display: none;
+}
+
+.btn.pp.playing .i-pause {
+  display: block;
+}
+
+.btn.pp:hover {
+  color: #000;
+  transform: scale(1.06);
+}
+
+.btn.pp.pressed {
+  background: #fff;
+  color: #000;
+  transform: scale(0.94);
+}
+
+#volume {
+  margin-top: 6px;
+}
+
+#vol-bar {
+  cursor: ew-resize;
+}
+
+#vol-num {
+  color: var(--dim);
+}
+
+.dim {
+  color: var(--dim);
+}
+
+.hidden {
+  display: none !important;
+}

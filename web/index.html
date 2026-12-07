@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=360, initial-scale=1" />
+    <title>Spotify Widget</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="widget">
+      <canvas id="animals" aria-hidden="true"></canvas>
+      <canvas id="art" aria-label="Album art"></canvas>
+      <!-- Animals that fly in front of the album, when that's turned on. -->
+      <canvas id="animals-front" aria-hidden="true"></canvas>
+
+      <div id="panel">
+        <div id="title" class="row"></div>
+        <div id="artist" class="row"></div>
+        <div id="progress" class="row"><span id="t-pos"></span> <span id="prog-bar"></span> <span id="t-dur"></span></div>
+
+        <div id="controls" class="row controls">
+          <span class="btn icon" id="b-shuffle" data-cmd="shuffle">
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+              <path d="M1.5 4.5h2.3c1.2 0 2.3.6 3 1.6l2.4 3.8c.7 1 1.8 1.6 3 1.6h1.8" />
+              <path d="M1.5 11.5h2.3c1.2 0 2.3-.6 3-1.6l2.4-3.8c.7-1 1.8-1.6 3-1.6h1.8" />
+              <path d="M12.3 2.5l2 2-2 2M12.3 9.5l2 2-2 2" />
+            </svg>
+          </span>
+          <span class="btn icon" data-cmd="previous" title="Previous">
+            <svg class="solid" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+              <rect x="2" y="2.5" width="2" height="11" rx="0.6" />
+              <path d="M13.5 3.2v9.6L6 8z" />
+            </svg>
+          </span>
+          <span class="btn pp" id="b-play" data-cmd="playPause" title="Play">
+            <svg class="i-play" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+              <path d="M4.5 2.6v10.8L13.2 8z" />
+            </svg>
+            <svg class="i-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+              <rect x="3.5" y="2.5" width="3" height="11" rx="0.6" />
+              <rect x="9.5" y="2.5" width="3" height="11" rx="0.6" />
+            </svg>
+          </span>
+          <span class="btn icon" data-cmd="next" title="Next">
+            <svg class="solid" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+              <rect x="12" y="2.5" width="2" height="11" rx="0.6" />
+              <path d="M2.5 3.2v9.6L10 8z" />
+            </svg>
+          </span>
+          <span class="btn icon" id="b-repeat" data-cmd="repeat">
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+              <path d="M2.5 8.5V6.5a2 2 0 0 1 2-2h9M11.5 2.5l2 2-2 2" />
+              <path d="M13.5 7.5v2a2 2 0 0 1-2 2h-9M4.5 13.5l-2-2 2-2" />
+            </svg>
+          </span>
+        </div>
+
+        <div id="offline-controls" class="row controls centered hidden">
+          <span class="btn on" data-cmd="openSpotify">[ open spotify ]</span>
+        </div>
+
+        <div id="volume" class="row"><span class="dim">vol </span><span id="vol-bar"></span><span id="vol-num"></span></div>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
